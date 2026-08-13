@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIONICS 2K26 | Biomedical Engineering Symposium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Poppins',sans-serif;
+      background: radial-gradient(circle at top,#0f172a,#020617 65%);
+      color:#e5f9ff;
+      overflow-x:hidden;
+    }
+    .bg-grid{
+      position:fixed;inset:0;pointer-events:none;opacity:.15;
+      background-image: linear-gradient(rgba(0,229,255,.08) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0,229,255,.08) 1px, transparent 1px);
+      background-size:40px 40px;
+    }
+    header{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:40px 20px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero{
+      max-width:980px;
+      z-index:2;
+    }
+    .badge{
+      display:inline-block;
+      padding:8px 16px;
+      border:1px solid rgba(0,229,255,.35);
+      border-radius:999px;
+      color:#7ee7ff;
+      background:rgba(255,255,255,.03);
+      margin-bottom:18px;
+      letter-spacing:.08em;
+      font-size:.85rem;
+    }
+    h1{
+      font-family:'Orbitron',sans-serif;
+      font-size:4rem;
+      color:#00e5ff;
+      letter-spacing:3px;
+      text-shadow:0 0 25px rgba(0,229,255,.45);
+    }
+    .subtitle{
+      margin-top:14px;
+      font-size:1.2rem;
+      color:#cdefff;
+    }
+    .meta{
+      margin-top:18px;
+      color:#9fd8ff;
+      line-height:1.8;
+      font-size:1rem;
+    }
+    .cta{
+      margin-top:28px;
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-block;
+      padding:14px 24px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:600;
+      transition:.25s ease;
+    }
+    .btn-primary{
+      background:#00e5ff;
+      color:#001018;
+      box-shadow:0 0 22px rgba(0,229,255,.45);
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(0,229,255,.6)}
+    .btn-secondary{
+      border:1px solid rgba(0,229,255,.35);
+      color:#cdefff;
+      background:rgba(255,255,255,.03);
+    }
+    .btn-secondary:hover{background:rgba(0,229,255,.08)}
+
+    .brain{
+      font-size:110px;
+      animation:float 4s ease-in-out infinite;
+      filter:drop-shadow(0 0 18px rgba(0,229,255,.5));
+      margin-bottom:10px;
+    }
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+    }
+
+    .icon{
+      position:absolute;
+      font-size:36px;
+      opacity:.22;
+      animation:drift 10s linear infinite;
+      filter:drop-shadow(0 0 10px rgba(0,229,255,.25));
+    }
+    .i1{top:12%;left:8%;animation-duration:11s}
+    .i2{top:22%;right:10%;animation-duration:13s}
+    .i3{bottom:18%;left:14%;animation-duration:12s}
+    .i4{bottom:12%;right:16%;animation-duration:14s}
+    .i5{top:50%;left:4%;animation-duration:15s}
+    .i6{top:58%;right:6%;animation-duration:16s}
+    @keyframes drift{
+      0%{transform:translateY(0) rotate(0deg)}
+      50%{transform:translateY(-18px) rotate(8deg)}
+      100%{transform:translateY(0) rotate(0deg)}
+    }
+
+    .ecg{
+      width:100%;
+      height:120px;
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(0,229,255,.08), rgba(0,229,255,.02));
+      border-top:1px solid rgba(0,229,255,.12);
+      border-bottom:1px solid rgba(0,229,255,.12);
+    }
+    .ecg svg{width:200%;height:100%;animation:scroll 6s linear infinite}
+    @keyframes scroll{
+      from{transform:translateX(0)}
+      to{transform:translateX(-50%)}
+    }
+
+    section{
+      padding:80px 20px;
+      max-width:1180px;
+      margin:0 auto;
+    }
+    .section-title{
+      font-family:'Orbitron',sans-serif;
+      font-size:2rem;
+      color:#00e5ff;
+      margin-bottom:14px;
+      text-align:center;
+    }
+    .section-sub{
+      text-align:center;
+      color:#b7dfff;
+      max-width:760px;
+      margin:0 auto 36px;
+      line-height:1.8;
+    }
+
+    .countdown{
+      display:grid;
+      grid-template-columns:repeat(4, minmax(120px,1fr));
+      gap:18px;
+      margin-top:30px;
+    }
+    .time{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(0,229,255,.18);
+      border-radius:18px;
+      padding:24px 18px;
+      text-align:center;
+      backdrop-filter: blur(10px);
+      box-shadow:0 0 20px rgba(0,229,255,.08);
+    }
+    .time h3{
+      font-family:'Orbitron',sans-serif;
+      font-size:2rem;
+      color:#00e5ff;
+    }
+    .time p{
+      margin-top:6px;
+      color:#bfe9ff;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-size:.8rem;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:22px;
+      margin-top:26px;
+    }
+    .card{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(0,229,255,.18);
+      border-radius:20px;
+      padding:24px;
+      backdrop-filter: blur(10px);
+      transition:.25s ease;
+      box-shadow:0 0 20px rgba(0,229,255,.08);
+    }
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 0 28px rgba(0,229,255,.18);
+      border-color:rgba(0,229,255,.35);
+    }
+    .card .emoji{
+      font-size:42px;
+      margin-bottom:14px;
+    }
+    .card h3{
+      color:#00e5ff;
+      margin-bottom:10px;
+      font-family:'Orbitron',sans-serif;
+      font-size:1.05rem;
+    }
+    .card p{
+      color:#cdefff;
+      line-height:1.7;
+      font-size:.95rem;
+    }
+
+    .timeline{
+      margin-top:30px;
+      display:grid;
+      gap:16px;
+    }
+    .timeline-item{
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(0,229,255,.16);
+      border-radius:18px;
+      padding:18px;
+    }
+    .dot{
+      width:14px;
+      height:14px;
+      border-radius:50%;
+      background:#00e5ff;
+      box-shadow:0 0 16px rgba(0,229,255,.7);
+      margin-top:6px;
+      flex:0 0 14px;
+    }
+    .timeline-item h4{
+      color:#00e5ff;
+      margin-bottom:4px;
+    }
+    .timeline-item p{
+      color:#cdefff;
+      line-height:1.7;
+    }
+
+    .contact{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:22px;
+      margin-top:30px;
+    }
+    .contact .card h3{margin-bottom:8px}
+
+    footer{
+      text-align:center;
+      padding:36px 20px;
+      color:#8fb8d6;
+      border-top:1px solid rgba(0,229,255,.12);
+      margin-top:20px;
+    }
+
+    .chatbot{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      width:340px;
+      max-width:calc(100vw - 32px);
+      background:#07111f;
+      border:1px solid rgba(0,229,255,.25);
+      border-radius:18px;
+      box-shadow:0 0 28px rgba(0,229,255,.18);
+      overflow:hidden;
+      z-index:50;
+    }
+    .chat-header{
+      background:#00e5ff;
+      color:#001018;
+      padding:12px 16px;
+      font-weight:700;
+      font-family:'Orbitron',sans-serif;
+    }
+    .chat-body{
+      padding:14px;
+      height:220px;
+      overflow-y:auto;
+      color:#dff8ff;
+      font-size:.95rem;
+      line-height:1.6;
+    }
+    .chat-input{
+      display:flex;
+      border-top:1px solid rgba(0,229,255,.15);
+    }
+    .chat-input input{
+      flex:1;
+      padding:12px;
+      border:none;
+      outline:none;
+      background:#0b1628;
+      color:#fff;
+    }
+    .chat-input button{
+      border:none;
+      background:#00e5ff;
+      color:#001018;
+      padding:0 18px;
+      font-weight:700;
+      cursor:pointer;
+    }
+
+    @media (max-width: 768px){
+      h1{font-size:2.6rem}
+      .subtitle{font-size:1rem}
+      .countdown{grid-template-columns:repeat(2, minmax(120px,1fr))}
+      .chatbot{width:100%;left:0;right:0;bottom:0;border-radius:18px 18px 0 0}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header>
+    <div class="icon i1">🩺</div>
+    <div class="icon i2">🧬</div>
+    <div class="icon i3">🦾</div>
+    <div class="icon i4">🧪</div>
+    <div class="icon i5">❤️</div>
+    <div class="icon i6">💻</div>
+
+    <div class="hero">
+      <div class="brain">🧠</div>
+      <div class="badge">Department of Biomedical Engineering</div>
+      <h1>BIONICS 2K26</h1>
+      <p class="subtitle">National Level Symposium • Where Biology Meets Intelligent Engineering</p>
+      <div class="meta">
+        <strong>PSR Engineering College</strong>, Sevalpatti, Sivakasi<br/>
+        <strong>Date:</strong> 23 September 2026
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://forms.gle/ToKyiszLisC8G5JV9" target="_blank">Register Now</a>
+        <a class="btn btn-secondary" href="#events">Explore Events</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="ecg" aria-hidden="true">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0 60 L60 60 L90 40 L110 80 L130 20 L150 100 L180 60 L260 60 L320 60 L350 42 L370 78 L390 18 L410 100 L440 60 L520 60 L580 60 L610 40 L630 82 L650 18 L670 98 L700 60 L780 60 L840 60 L870 40 L890 80 L910 20 L930 100 L960 60 L1040 60 L1100 60 L1130 40 L1150 80 L1170 20 L1190 60 L1200 60"
+            fill="none" stroke="#00e5ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <section id="about">
+    <h2 class="section-title">About BIONICS 2K26</h2>
+    <p class="section-sub">
+      BIONICS 2K26 is a national-level symposium hosted by the Department of Biomedical Engineering at PSR Engineering College. The event brings together students, innovators, and future healthcare technologists through technical challenges, creative competitions, and collaborative learning.
+    </p>
+
+    <div class="countdown">
+      <div class="time"><h3 id="days">--</h3><p>Days</p></div>
+      <div class="time"><h3 id="hours">--</h3><p>Hours</p></div>
+      <div class="time"><h3 id="minutes">--</h3><p>Minutes</p></div>
+      <div class="time"><h3 id="seconds">--</h3><p>Seconds</p></div>
+    </div>
+  </section>
+
+  <section id="events">
+    <h2 class="section-title">Technical Events</h2>
+    <p class="section-sub">Engineering challenges designed to test innovation, technical knowledge, and problem-solving skills.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="emoji">🧠</div>
+        <h3>Mind Wave</h3>
+        <p>A cognitive challenge event inspired by biomedical signal processing, neural thinking, and analytical reasoning.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🦾</div>
+        <h3>Alpha Build</h3>
+        <p>A rapid innovation and prototype-building challenge focused on practical engineering solutions.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🎯</div>
+        <h3>Hire Hunt</h3>
+        <p>A placement-oriented challenge that evaluates aptitude, communication, and industry readiness.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Non-Technical Events</h2>
+    <p class="section-sub">Creative and interactive competitions that reward curiosity, teamwork, and quick thinking.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="emoji">❓</div>
+        <h3>Twist & Think</h3>
+        <p>A fast-paced quiz event that challenges logic, awareness, and lateral thinking under pressure.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🎵</div>
+        <h3>Echo Beats</h3>
+        <p>A music-based challenge that tests rhythm, recognition, and teamwork through engaging rounds.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🧩</div>
+        <h3>Mystery Match</h3>
+        <p>A connection and puzzle event where participants discover hidden links between clues and concepts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Event Timeline</h2>
+    <p class="section-sub">Plan your day and explore the major moments of the symposium.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="dot"></div>
+        <div>
+          <h4>Registration & Welcome</h4>
+          <p>Participant check-in, welcome desk, and symposium inauguration.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="dot"></div>
+        <div>
+          <h4>Technical Event Sessions</h4>
+          <p>Mind Wave, Alpha Build, and Hire Hunt competitions.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="dot"></div>
+        <div>
+          <h4>Non-Technical Event Sessions</h4>
+          <p>Twist & Think, Echo Beats, and Mystery Match.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="dot"></div>
+        <div>
+          <h4>Valediction & Prize Distribution</h4>
+          <p>Winner announcements, awards, and closing ceremony.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Contact & Venue</h2>
+    <p class="section-sub">Reach the organizing team or visit the symposium venue.</p>
+
+    <div class="contact">
+      <div class="card">
+        <div class="emoji">🏫</div>
+        <h3>Venue</h3>
+        <p>Department of Biomedical Engineering<br/>PSR Engineering College<br/>Sevalpatti, Sivakasi</p>
+      </div>
+      <div class="card">
+        <div class="emoji">📅</div>
+        <h3>Symposium Date</h3>
+        <p>23 September 2026</p>
+      </div>
+      <div class="card">
+        <div class="emoji">📩</div>
+        <h3>Registration</h3>
+        <p>Use the registration button at the top of the page to submit your participation form.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 BIONICS 2K26 • Department of Biomedical Engineering • PSR Engineering College
+  </footer>
+
+  <div class="chatbot">
+    <div class="chat-header">BIONICS AI Assistant</div>
+    <div class="chat-body" id="chatBody">
+      Hello! I can help with BIONICS 2K26. Ask me about events, venue, registration, or the symposium date.
+    </div>
+    <div class="chat-input">
+      <input id="userInput" type="text" placeholder="Ask a question..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const targetDate = new Date('2026-09-23T09:00:00').getTime();
+
+    function updateCountdown(){
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      const d = Math.max(0, Math.floor(diff / (1000*60*60*24)));
+      const h = Math.max(0, Math.floor((diff / (1000*60*60)) % 24));
+      const m = Math.max(0, Math.floor((diff / (1000*60)) % 60));
+      const s = Math.max(0, Math.floor((diff / 1000) % 60));
+
+      document.getElementById('days').textContent = d;
+      document.getElementById('hours').textContent = h;
+      document.getElementById('minutes').textContent = m;
+      document.getElementById('seconds').textContent = s;
+    }
+    updateCountdown();
+    setInterval(updateCountdown,1000);
+
+    function sendMessage(){
+      const input = document.getElementById('userInput');
+      const body = document.getElementById('chatBody');
+      const msg = input.value.trim();
+      if(!msg) return;
+
+      body.innerHTML += '<br><br><strong>You:</strong> ' + msg;
+
+      const q = msg.toLowerCase();
+      let reply = 'Please ask about Mind Wave, Alpha Build, Hire Hunt, Twist & Think, Echo Beats, Mystery Match, registration, venue, or the symposium date.';
+
+      if(q.includes('date') || q.includes('when')){
+        reply = 'BIONICS 2K26 will be held on <strong>23 September 2026</strong>.';
+      } else if(q.includes('venue') || q.includes('where')){
+        reply = 'The venue is the <strong>Department of Biomedical Engineering, PSR Engineering College, Sevalpatti, Sivakasi</strong>.';
+      } else if(q.includes('technical')){
+        reply = 'Technical events: <strong>Mind Wave, Alpha Build, and Hire Hunt</strong>.';
+      } else if(q.includes('non') || q.includes('twist') || q.includes('echo') || q.includes('mystery')){
+        reply = 'Non-technical events: <strong>Twist & Think, Echo Beats, and Mystery Match</strong>.';
+      } else if(q.includes('register') || q.includes('registration')){
+        reply = 'Use the <strong>Register Now</strong> button on this page to open the Google registration form.';
+      } else if(q.includes('mind wave')){
+        reply = 'Mind Wave is a technical event focused on analytical thinking and biomedical engineering concepts.';
+      } else if(q.includes('alpha build')){
+        reply = 'Alpha Build is a technical innovation and rapid prototype-building challenge.';
+      } else if(q.includes('hire hunt')){
+        reply = 'Hire Hunt is a placement-oriented challenge designed to test aptitude and industry readiness.';
+      }
+
+      body.innerHTML += '<br><strong>BIONICS AI:</strong> ' + reply;
+      body.scrollTop = body.scrollHeight;
+      input.value = '';
+    }
+
+    document.getElementById('userInput').addEventListener('keydown', function(e){
+      if(e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>
